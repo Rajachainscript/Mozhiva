@@ -1,0 +1,6 @@
+{
+  "name": "AI Message Maker",
+  "description": "An intelligent communication assistant that generates messages, smart replies, emails, tone rewrites, grammar fixes, translations, and social posts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
