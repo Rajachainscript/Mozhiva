@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { APP_NAME, APP_SUBTITLE, APP_TAGLINE, LANGUAGES, TONES, WRITING_STYLES } from '../constants';
 import { MozhivaFullLogo } from '../components/MozhivaBrand';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { MemoryNote, UserPreferences, UserProfile } from '../types';
 
@@ -102,6 +103,9 @@ export function SettingsScreen({
           <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-md leading-relaxed">
             {APP_SUBTITLE} — one calm workspace for smart replies, tailored messages, emails, tone rewrites, grammar fixes, and multilingual translations.
           </p>
+          <div className="mt-4 flex justify-center sm:justify-start">
+            <PWAInstallButton variant="settings" />
+          </div>
         </div>
       </section>
 

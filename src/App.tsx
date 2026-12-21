@@ -33,6 +33,8 @@ import { FavoritesScreen } from './screens/FavoritesScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { ToolIcon } from './components/ToolIcon';
 import { ToastBanner } from './components/FeedbackBanner';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 const NAV_ITEMS: Array<{ id: PrimaryTab; label: string; icon: typeof Home }> = [
   { id: 'home', label: 'Home', icon: Home },
@@ -270,23 +272,26 @@ export default function App() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setView('settings')}
-          className="mt-6 flex items-center gap-3 px-3 py-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-tint-soft)] text-left transition-colors cursor-pointer"
-        >
-          <div className="w-9 h-9 rounded-xl bg-[var(--surface-tint)] text-[var(--accent-primary)] dark:text-[var(--accent-soft)] font-display font-bold text-sm flex items-center justify-center shrink-0">
-            {(state.profile.name.trim()[0] || 'M').toUpperCase()}
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-[var(--text-primary)] truncate">
-              {state.profile.name.trim() || 'Guest profile'}
-            </p>
-            <p className="text-xs text-[var(--text-muted)] truncate">
-              {state.preferences.defaultLanguage}
-            </p>
-          </div>
-        </button>
+        <div className="mt-6 space-y-2.5">
+          <PWAInstallButton variant="sidebar" />
+          <button
+            type="button"
+            onClick={() => setView('settings')}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-tint-soft)] text-left transition-colors cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-[var(--surface-tint)] text-[var(--accent-primary)] dark:text-[var(--accent-soft)] font-display font-bold text-sm flex items-center justify-center shrink-0">
+              {(state.profile.name.trim()[0] || 'M').toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                {state.profile.name.trim() || 'Guest profile'}
+              </p>
+              <p className="text-xs text-[var(--text-muted)] truncate">
+                {state.preferences.defaultLanguage}
+              </p>
+            </div>
+          </button>
+        </div>
       </aside>
 
       {/* Mobile Compact Header (52px) */}
@@ -414,6 +419,7 @@ export default function App() {
         })}
       </nav>
 
+      <OfflineIndicator />
       {toastMessage ? <ToastBanner message={toastMessage} /> : null}
     </div>
   );
