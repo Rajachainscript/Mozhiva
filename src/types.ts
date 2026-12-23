@@ -10,7 +10,7 @@ export type ToolId =
   | 'translation'
   | 'professional';
 
-export type AppView = PrimaryTab | ToolId;
+export type AppView = PrimaryTab | ToolId | 'portfolio';
 
 export interface ToolMeta {
   id: ToolId;

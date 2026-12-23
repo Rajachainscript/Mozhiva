@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Briefcase,
   Clock,
   Heart,
   Home,
@@ -31,6 +32,7 @@ import { ToolWorkspace } from './screens/ToolWorkspace';
 import { HistoryScreen } from './screens/HistoryScreen';
 import { FavoritesScreen } from './screens/FavoritesScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
+import { PortfolioScreen } from './screens/PortfolioScreen';
 import { ToolIcon } from './components/ToolIcon';
 import { ToastBanner } from './components/FeedbackBanner';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -45,7 +47,13 @@ const NAV_ITEMS: Array<{ id: PrimaryTab; label: string; icon: typeof Home }> = [
 
 export default function App() {
   const [state, setState] = useState<AppStateSnapshot>(() => loadAppState());
-  const [view, setView] = useState<AppView>('home');
+  const [view, setView] = useState<AppView>(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'portfolio' || window.location.hash === '#portfolio') {
+      return 'portfolio';
+    }
+    return 'home';
+  });
   const [toolInitialPrompt, setToolInitialPrompt] = useState('');
   const [toolReusePayload, setToolReusePayload] = useState<Record<string, string> | undefined>(undefined);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -190,6 +198,32 @@ export default function App() {
     setView('home');
   };
 
+  if (view === 'portfolio') {
+    return (
+      <>
+        <PortfolioScreen
+          darkMode={Boolean(state.preferences.darkMode)}
+          onToggleDarkMode={() =>
+            handleUpdatePreferences({ darkMode: !state.preferences.darkMode })
+          }
+          onOpenApp={() => {
+            setView('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onOpenTool={(toolId) => {
+            if (!state.hasCompletedOnboarding) {
+              setState((prev) => ({ ...prev, hasCompletedOnboarding: true }));
+            }
+            handleOpenTool(toolId);
+          }}
+          onNotify={showToast}
+        />
+        <OfflineIndicator />
+        {toastMessage ? <ToastBanner message={toastMessage} /> : null}
+      </>
+    );
+  }
+
   if (!state.hasCompletedOnboarding) {
     return <OnboardingScreen onComplete={handleCompleteOnboarding} />;
   }
@@ -273,6 +307,17 @@ export default function App() {
         </div>
 
         <div className="mt-6 space-y-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setView('portfolio');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="w-full min-h-[40px] px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-tint-soft)] text-sm font-medium text-[var(--text-primary)] flex items-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Briefcase className="w-4 h-4 shrink-0 text-[var(--accent-primary)] dark:text-[var(--accent-soft)]" />
+            <span>Portfolio page</span>
+          </button>
           <PWAInstallButton variant="sidebar" />
           <button
             type="button"
@@ -384,6 +429,10 @@ export default function App() {
                 setState((prev) => ({ ...prev, hasCompletedOnboarding: false }))
               }
               onClearAllData={handleClearAllData}
+              onOpenPortfolio={() => {
+                setView('portfolio');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onNotify={showToast}
             />
           ) : null}

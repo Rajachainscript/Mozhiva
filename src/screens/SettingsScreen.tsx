@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import {
+  Briefcase,
   ChevronDown,
   ChevronUp,
   Download,
@@ -27,6 +28,7 @@ interface SettingsScreenProps {
   onExportData: () => void;
   onReplayOnboarding: () => void;
   onClearAllData: () => void;
+  onOpenPortfolio: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -42,6 +44,7 @@ export function SettingsScreen({
   onExportData,
   onReplayOnboarding,
   onClearAllData,
+  onOpenPortfolio,
   onNotify,
 }: SettingsScreenProps) {
   const [name, setName] = useState(profile.name);
@@ -103,8 +106,16 @@ export function SettingsScreen({
           <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-md leading-relaxed">
             {APP_SUBTITLE} — one calm workspace for smart replies, tailored messages, emails, tone rewrites, grammar fixes, and multilingual translations.
           </p>
-          <div className="mt-4 flex justify-center sm:justify-start">
+          <div className="mt-4 flex flex-wrap justify-center sm:justify-start items-center gap-2.5">
             <PWAInstallButton variant="settings" />
+            <button
+              type="button"
+              onClick={onOpenPortfolio}
+              className="min-h-[40px] px-4 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card-solid)] hover:bg-[var(--surface-tint-soft)] text-sm font-medium text-[var(--text-primary)] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            >
+              <Briefcase className="w-4 h-4 shrink-0 text-[var(--accent-primary)] dark:text-[var(--accent-soft)]" />
+              <span>View portfolio page</span>
+            </button>
           </div>
         </div>
       </section>
